@@ -27,10 +27,16 @@ public class CityGenerator extends FakerGenerator<City> {
 }
 ```
 
-After that initial bit of configuration, creating a city for your tests becomes as simple as:
+## Usage
+After having configured your generator, its usage becomes very simple:
 ```java
 CityGenerator generator = new CityGenerator();
 City foo = generator.generate();
+```
+
+Additionally, you may generate as many unique objects as you want at once:
+```java
+List<City> cities = cityGenerator.generate(15);
 ```
 
 
