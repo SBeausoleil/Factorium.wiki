@@ -37,7 +37,7 @@ City foo = generator.generate();
 ## Specialized generators
 You may have as many generators as you want for a given class. It is suggested to keep all of your generators for a type in the same file by using static nested classes, with the top level one being the default one.
 
-```
+```java
 public class CityGenerator extends FakerGenerator<City> {
 
     @Override
