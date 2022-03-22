@@ -27,3 +27,11 @@ City capital = provider.factory(City.class).generate(CapitalGenerator.KEY, new F
 // Create an object (even though there is no explicit object generator)
 Object obj = provider.factory(Object.class).generate();
 ```
+
+# Using make()
+The Make() way of creating a provider takes 4 arguments:
+* *Generators* the list of generators this provider must handle
+* *keyPolicy* the policy of how to generate default keys for the new factories
+* *factoryMaker* how to transform each groups of generators that produce covariant types into a desired factory
+* *replaceInnerReferences* if true, the provider will modify the given generators so that they all refer to the new factories in their nested generators
+
