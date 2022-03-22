@@ -5,7 +5,6 @@ Generators are the heart of Factorium. A generator is simply a class that descri
 ## FakerGenerator
 FakerGenerator is a base generator that additionnally provides a shared Faker instance for all your subclasses. You may configure it once and have it available with that configuration everywhere.
 
-## Exemple
 Here is an example of a simple POJO and it's associated generator:
 
 ```java
