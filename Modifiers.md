@@ -32,3 +32,16 @@ A `MethodMod` works by specifying a method to call with (optionally) arguments t
 // Give the new city 15k citizens
 City city = new CityGenerator().generate(new MethodMod("setnCitizens", 15_000L));
 ```
+
+# MixedMultiMod
+A `MixedMultiMod` is a modifier that combines any number of `FieldMods` and `MethodMods` in a single container for quick writing.
+```java
+MixedMultiMod mod = new MixedMultiMod(
+                 "postalCode", "H4",
+                 "setCity()", new City("Ottawa", 1_408_000L),
+                 "setCity(1)", new City("Quebec", 832_000L),
+                 "setNumberAndStreet(2)", 123, "Street Name",
+                 "city.nCitizens", 1234
+);
+```
+It follows a simple logic: indexor -> value(s). The indexor must be the name of a field or of a method. To specify that what you wish to target is a method, it must end with an open-close set of parenthesis containing the number of arguments it takes (if no number is written, it is assumed the method takes 1 argument). You can specify a zero-arguments method by writing 0 as its number of arguments (`myZeroArgsMethod(0)`).
