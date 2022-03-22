@@ -38,3 +38,41 @@ City foo = generator.generate();
 ## Specialized generators
 You may have as many generators as you want for a given class. It is suggested to keep all of your generators for a type in the same file by using static nested classes, with the top level one being the default one.
 
+```
+public class CityGenerator extends FakerGenerator<City> {
+
+    @Override
+    protected City make() {
+        return new City(faker.name().lastName(), Math.abs(faker.random().nextLong()) + 1);
+    }
+
+    public static class CapitalGenerator extends FakerGenerator<City> {
+
+        @Override
+        protected City make() {
+            return new City(faker.country().capital(), Math.abs(faker.random().nextLong()) + 1);
+        }
+    }
+}
+```
+
+## Nesting generators
+Sometimes we want to use a generator inside of an other one, like for complex objects. In that case, it is strongly recommanded to abstract away the actual type of the generator in its field. Like this:
+
+```java
+public class AddressGenerator extends FakerGenerator<Address> {
+
+    private Generator<City> cityGenerator = new CityGenerator();
+
+    @Override
+    protected Address make() {
+        return new Address(
+                faker.number().randomDigitNotZero(),
+                faker.address().streetName(),
+                faker.address().zipCode(),
+                cityGenerator.generate()
+        );
+    }
+}
+```
+This is so that if you decide to use a Provider to manage the generators across your application, it will be able to replace the nested generators with the appropriate transformed type.
